@@ -1,0 +1,127 @@
+/* ===== Colours & fonts: change these to restyle everything ===== */
+:root {
+  --bg: #f5f4f0;          /* try: #faf7f2, #eef0eb */
+  --text: #111111;
+  --muted: #6b6b6b;
+  --accent: #8a5a44;      /* try: #2f4f4f, #7a1f2b, #3b4a6b */
+  --serif: "Playfair Display", serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ===== Header ===== */
+header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid #ddd;
+  z-index: 10;
+}
+
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+nav a:hover { color: var(--accent); }
+
+.logo {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 28px;
+  margin-right: auto;     /* pushes the other links to the right */
+}
+
+/* ===== Sections ===== */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px;     /* try: more or less space between sections */
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+h1 { font-size: 64px; }   /* try: 48px–88px */
+h2 { font-size: 40px; font-style: italic; }
+h3 { font-size: 24px; }
+
+#intro p {
+  font-size: 20px;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+/* ===== Project cards ===== */
+#projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+#projects h2 { grid-column: 1 / -1; }   /* heading spans the full width */
+
+article {
+  background: #ffffff;
+  padding: 28px;
+  border: 1px solid #e4e2dc;
+  border-radius: 4px;     /* try: 0 for sharp, 16px for soft */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+article a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ===== Contact & footer ===== */
+#contact a {
+  color: var(--text);
+  margin-right: 24px;
+  font-size: 18px;
+}
+
+#contact a:hover { color: var(--accent); }
+
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+  nav { gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 42px; }
+  section { padding: 64px 20px; }
+}
